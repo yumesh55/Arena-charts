@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="chart-type" content="pie">
+    <meta name="chart-title" content="Sales Distribution">
+    <meta name="chart-description" content="Distribution of sales across different regions">
+    
+    <style id="pie-chart-style">
+        .pie-chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .pie-chart {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #FF6B6B 0deg 90deg,
+                #4ECDC4 90deg 180deg,
+                #45B7D1 180deg 270deg,
+                #FFA07A 270deg 360deg
+            );
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .pie-chart::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: white;
+            border-radius: 50%;
+            top: 20%;
+            left: 20%;
+        }
+
+        .pie-legend {
+            margin-left: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <script type="application/json" id="chart-config">
+    {
+        "colors": ["#FF6B6B", "#4ECDC4", "#45B7D1", "#FFA07A"],
+        "animation": true,
+        "animationDuration": 800,
+        "responsive": true,
+        "innerRadius": 60,
+        "outerRadius": 100
+    }
+    </script>
+
+    <script type="application/json" id="chart-data">
+    [
+        {"label": "North America", "value": 35, "percentage": 35},
+        {"label": "Europe", "value": 25, "percentage": 25},
+        {"label": "Asia", "value": 30, "percentage": 30},
+        {"label": "Others", "value": 10, "percentage": 10}
+    ]
+    </script>
+</body>
+</html>

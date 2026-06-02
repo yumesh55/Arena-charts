@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="chart-type" content="line">
+    <meta name="chart-title" content="Website Traffic">
+    <meta name="chart-description" content="Daily unique visitors over time">
+    
+    <style id="line-chart-style">
+        .line-chart-container {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .line-chart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-line {
+            stroke: #4ECDC4;
+            stroke-width: 2;
+            fill: none;
+            filter: drop-shadow(0 2px 4px rgba(78, 205, 196, 0.3));
+        }
+
+        .chart-fill {
+            fill: url(#lineGradient);
+            opacity: 0.2;
+        }
+
+        .chart-dot {
+            fill: #45B7D1;
+            stroke: white;
+            stroke-width: 2;
+            cursor: pointer;
+        }
+
+        .chart-dot:hover {
+            r: 5;
+            filter: drop-shadow(0 0 4px rgba(69, 183, 209, 0.6));
+        }
+
+        .grid-line {
+            stroke: #e0e0e0;
+            stroke-width: 1;
+            stroke-dasharray: 5,5;
+        }
+
+        .axis-line {
+            stroke: #333;
+            stroke-width: 2;
+        }
+
+        .axis-label {
+            font-size: 12px;
+            fill: #666;
+        }
+
+        .chart-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <script type="application/json" id="chart-config">
+    {
+        "lineColor": "#4ECDC4",
+        "dotColor": "#45B7D1",
+        "gridColor": "#e0e0e0",
+        "animation": true,
+        "animationDuration": 1000,
+        "showDots": true,
+        "showGrid": true,
+        "responsive": true,
+        "padding": 40
+    }
+    </script>
+
+    <script type="application/json" id="chart-data">
+    [
+        {"label": "Mon", "value": 2400},
+        {"label": "Tue", "value": 2210},
+        {"label": "Wed", "value": 2290},
+        {"label": "Thu", "value": 2000},
+        {"label": "Fri", "value": 2181},
+        {"label": "Sat", "value": 2500},
+        {"label": "Sun", "value": 2100}
+    ]
+    </script>
+</body>
+</html>
